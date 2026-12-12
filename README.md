@@ -13,7 +13,6 @@ Next.js 14 + TypeScript + Tailwind. TMDB for films, Supabase for accounts (optio
 3. Vercel detects Next.js automatically. Leave the build settings as they are.
 4. Open Environment Variables and add:
    - `TMDB_API_KEY` (required)
-   - `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` (optional, for AI "why" lines)
    - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (optional, for accounts)
 5. Click Deploy. Your site appears at `your-project.vercel.app`.
 6. Changed an environment variable later? Redeploy for it to take effect.

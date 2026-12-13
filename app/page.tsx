@@ -153,7 +153,7 @@ export default function Home() {
       ))}
       {s.favs.length < 3 && <button className="glass sec favl" onClick={() => { setSel(s.favs.map((f) => f.id)); patch({ tasteDone: false }); }}><Ic n="star" c="gold" /> Want closer matches? Pick favorite films<small>3 or more works best, or skip straight to a pick.</small></button>}
       {tags.mood && tags.gx.length > 0 && <p className="note">Some genres and moods don’t go hand in hand. We’ll do our best to pick the right movie.</p>}
-    </div>, <>{msg && <div className="err"><span>{msg}</span><button onClick={() => run(tags)}>Try again</button></div>}<div className="bar"><button className="ghost" onClick={() => setStep(0)}>Back</button><span>{n ? `${n} picked` : "Nothing picked"}</span><button className="cta" onClick={() => run(tags)}>{n ? <>Reveal my movie<Ic n="arrow" /></> : <><Ic n="spark" />Surprise me</>}</button></div></>);
+    </div>, <>{msg && <div className="err"><span>{msg}</span><button onClick={() => run(tags)}>Try again</button></div>}<div className="bar"><button className="ghost" onClick={() => setStep(0)}>Back</button><span>{n} picked</span><button className="cta" onClick={() => run(tags)}>{n ? <>Reveal my movie<Ic n="arrow" /></> : <><Ic n="spark" />Surprise me</>}</button></div></>);
   }
 
   const p = t.pick, fl = s.mode === "flex", n = streak(), L: Record<string, string> = { loved: "loved", meh: "meh", no: "not for me", seen: "seen", skip: "skipped" };

@@ -5,7 +5,7 @@ import { sb } from "@/lib/supabase";
 
 type F = { id: number; title: string; year: number; poster: string | null; genres: number[] };
 type Tags = { mood: string; gx: string[]; dur: string[]; era: string[]; lang: string[]; aud: string[] };
-type Pick = F & { genreNames: string[]; runtime: number | null; lang: string; overview: string };
+type Pick = F & { genreNames: string[]; runtime: number | null; lang: string; overview: string; backdrop?: string | null };
 type Today = { seenUsed?: number; d: string; pick?: Pick; why?: string; relaxed?: string; stretch?: boolean; fb?: string; skips?: number; tags?: Tags };
 type Hist = { id: number; title: string; genres: number[]; poster?: string | null; d: string; f: string };
 type S = { entered: boolean; favs: F[]; hist: Hist[]; today: Today | null; mode: "locked" | "flex"; tasteDone?: boolean };
@@ -174,7 +174,7 @@ export default function Home() {
   return shell(<div className="narrow">
     <p className="kick">Tonight’s feature</p>
     <article className="ticket glass">
-      <div className="tmain">{p.poster && <img className="tposter" src={p.poster} alt={p.title} />}
+      <div className="tmain">{(p.backdrop || p.poster) && <picture>{p.poster && <source media="(min-width: 640px)" srcSet={p.poster} />}<img className="tposter" src={(p.backdrop || p.poster)!} alt={p.title} /></picture>}
         <div className="tb"><h1>{p.title}</h1><p className="meta">{p.year} · {p.genreNames.join(" · ")}</p>
           <div className="tags">{p.runtime && <span>{p.runtime} min</span>}<span>{p.lang === "en" ? "English" : "Subtitled"}</span></div>
           {p.overview && <p className="plot">{p.overview}</p>}</div></div>

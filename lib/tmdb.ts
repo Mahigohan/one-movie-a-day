@@ -1,6 +1,6 @@
 import { GENRES } from "./consts";
 const API = "https://api.themoviedb.org/3", IMG = "https://image.tmdb.org/t/p";
-export type Movie = { id: number; title: string; year: number; genres: number[]; poster: string | null; lang: string; overview: string; runtime: number | null; genreNames: string[]; rating: number };
+export type Movie = { id: number; title: string; year: number; genres: number[]; poster: string | null; lang: string; overview: string; runtime: number | null; genreNames: string[]; rating: number; backdrop: string | null };
 export type Filters = { genres: number[]; moodGenres: number[]; dur: string[]; era: string[]; lang: string[]; aud: string[] };
 
 const mem = new Map<string, { t: number; v: any }>();
@@ -28,7 +28,7 @@ async function tmdb(path: string, params: Record<string, string | number> = {}, 
 const names = (ids: number[]) => Object.keys(GENRES).filter((n) => ids.includes(GENRES[n]));
 const toMovie = (r: any): Movie => {
   const genres: number[] = r.genre_ids ?? r.genres?.map((g: any) => g.id) ?? [];
-  return { id: r.id, title: r.title, year: +String(r.release_date || "0").slice(0, 4), genres, poster: r.poster_path ? `${IMG}/w500${r.poster_path}` : null, lang: r.original_language, overview: r.overview || "", runtime: r.runtime ?? null, genreNames: names(genres), rating: r.vote_average ?? 0 };
+  return { id: r.id, title: r.title, year: +String(r.release_date || "0").slice(0, 4), genres, poster: r.poster_path ? `${IMG}/w500${r.poster_path}` : null, lang: r.original_language, overview: r.overview || "", runtime: r.runtime ?? null, genreNames: names(genres), rating: r.vote_average ?? 0, backdrop: r.backdrop_path ? `${IMG}/w780${r.backdrop_path}` : null };
 };
 export async function popular() {
   const pages = await Promise.all([1, 2, 3].map((page) => tmdb("/movie/top_rated", { page }, 604800)));
